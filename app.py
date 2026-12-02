@@ -4,7 +4,7 @@ from groq import Groq
 
 
 # Groq API
-client = Groq(api_key=os.environ('GROQ_API_key'))
+client = Groq(api_key=os.environ['GROQ_API_key'])
 
 # Groq LLM
 def ask_groq(question):
@@ -122,5 +122,5 @@ with gr.Blocks() as demo:
         outputs=[question, answer]
     )
 
-if __name__ == "__main__":
-    demo.launch(server_name="0.0.0.0", share=True)
+if __name__ == '__main__':
+    demo.launch(server_name='0.0.0.0', server_port=int(os.environ['PORT']) if 'PORT' in os.environ else None)
