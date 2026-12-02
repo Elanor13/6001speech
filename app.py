@@ -124,5 +124,5 @@ with gr.Blocks() as demo:
         outputs=[question, answer]
     )
 
-if _name_=='_main_':
-  demo.lauch(server_name=')
+if __name__ == "__main__":
+    demo.launch(server_name="0.0.0.0", share=True)
